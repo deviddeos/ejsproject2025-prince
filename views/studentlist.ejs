@@ -1,0 +1,45 @@
+<%- include('./base/header.ejs') %>
+<%- include('./base/nav.ejs') %>
+<div class="container">
+     <div class="alert text-center bg-primary my-3 " style="color:white">
+        <h4>Student List</h4>
+    </div>
+</div>
+
+<div class="container">
+    <table class="table text-center table-striped table-hover">
+        <th>
+            <tr>
+                <th> Image </th>
+                <th> Roll No </th>
+                <th> Student Name </th>
+                <th> Father Name </th>
+                <th> Course </th>
+                <th> Branch </th>
+                <th> Actions </th>
+            </tr>
+        </th>
+        <tbody>
+            <% students.forEach((student) => { %>
+                <tr>
+                    <td> <img src="<%= student.studentImage %>" width="50px" height="50px"> </td>
+                    <td> <%= student.rollNo %> </td>
+                    <td> <%= student.studentName %> </td>
+                    <td> <%= student.fatherName %> </td>
+                    <td> <%= student.course %> </td>
+                    <td> <%= student.branch %> </td>
+                    <td> 
+                        <a href="/edit/student/page/<%= student._id %>" class="fs-2 text-success m-2"><i class="ri-edit-box-fill"></i>Edit</a>
+                        <a href="/delete/student/<%= student._id %>" class="btn btn-danger">Delete</a>
+                    </td>
+                </tr>
+                
+          <%  }) %>
+        </tbody>
+
+    </table>
+</div>
+
+
+
+<%- include('./base/footer.ejs') %>
